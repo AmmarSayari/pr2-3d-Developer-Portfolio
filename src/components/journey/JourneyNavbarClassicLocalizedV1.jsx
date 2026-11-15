@@ -6,7 +6,7 @@ import LanguageSwitchV1 from "../../i18n/LanguageSwitchV1";
 import { styles } from "../../styles";
 import { linkedin, whatsapplogo } from "../../assets";
 import logoA1 from "../../assets/logoA1.png";
-import cv from "../../assets/pdffile/AmmarSayariResume26-8.pdf";
+import cv from "../../assets/pdffile/AmmarSayariResume26-11v2.pdf";
 import TravelStationSpacecraftIconV2 from "./TravelStationSpacecraftIconV2";
 
 const JourneyNavbarClassicLocalizedV1 = ({
