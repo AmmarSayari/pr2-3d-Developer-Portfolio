@@ -1,0 +1,65 @@
+[
+  {
+    "id": "stack-block-coding-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: landscape 16:9 portfolio gallery illustration, not an actual software screenshot. Primary request: a colourful child friendly visual coding lesson. Show a polished playful 3D learning scene where large interlocking coding blocks form a simple conditional path: an IF decision about a fruit, two clear branches leading to a cheerful rabbit moving toward a carrot or waiting. Visible visual logic, familiar animals, small grassy game world beside the blocks. Blocks are tactile yellow, blue, coral and green, bright gentle lighting, rich illustrated scenery with real depth and texture, high quality educational game art. A few exact labels only: \"IF\", \"THEN\", \"ELSE\". No other text, no logo, no browser frame, no badges or captions. One coherent wide image, no collage, not an icon or vector outline. Do not imply a particular real platform interface.",
+    "originalFile": "exec-5087a2ae-f6d7-483b-aa11-00c256ce58c2.png",
+    "output": "public/assets/experience/iei/dossier/platform/scenes-v1/stack-block-coding-v1.webp"
+  },
+  {
+    "id": "stack-ml-animals-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: landscape 16:9 portfolio gallery illustration, conceptual educational game scene, not a real platform screenshot. Primary request: child friendly machine learning through colourful animal images. A beautiful polished playful 3D lesson canvas with picture cards of different cats, dogs and birds being grouped into three training collections, then one new dog photo-card passing through a friendly model-learning device and emerging matched to the dog collection. Make the train-then-predict idea visually understandable with soft connecting trails and clear grouped examples. Warm friendly animals, bright blue, yellow, coral, green, soft clean lighting, tactile paper-card textures mixed with 3D toys, rich visual educational scene, not just icons. Exact short labels only \"Cat\", \"Dog\", \"Bird\" and \"Learn\". No extra text, logos, fake company brands or browser chrome. One coherent wide scene, no multi-panel board.",
+    "originalFile": "exec-7c291711-f40f-498c-b486-4c2fffe4ec92.png",
+    "output": "public/assets/experience/iei/dossier/platform/scenes-v1/stack-ml-animals-v1.webp"
+  },
+  {
+    "id": "vr-chemistry-lab-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: landscape 16:9 illustrative reconstruction for a portfolio gallery, not an app screenshot. Primary request: first person experience inside an immersive educational VR chemistry laboratory, as if the viewer has stepped into another world. Surrounding spacious 3D virtual science lab with benches extending into depth, clear glass beakers, flasks, a safely enclosed simple colourful reaction glowing on the nearest bench, floating molecular structures used as learning visualisations, detailed laboratory equipment and safety goggles on a workbench. Two subtle translucent virtual hands interact with a flask in the foreground. High quality believable real-time 3D educational environment, cinematic but welcoming, soft teal and warm neutral lab light with violet reaction colours. Wide eye-level perspective, visibly a complete immersive room, no fisheye or headset border. No instructional chemical recipe, no hazardous mixing instructions, no captions, no menus, no logos, no text, not a flat illustration or icon.",
+    "originalFile": "exec-90adcfcc-673d-41aa-bf79-8bc12b93bcf2.png",
+    "output": "public/assets/experience/iei/dossier/vr/scenes-v1/vr-chemistry-lab-v1.webp"
+  },
+  {
+    "id": "stack-oop-objects-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: wide 16:9 portfolio illustration of a child friendly programming lesson, not a screenshot. Primary request: visually explain an object oriented programming class creating several objects. Polished colourful 3D educational game art. In a bright playful workshop, one large blueprint card shows the template of a friendly toy robot, with three visible colour swatches and wheel/eye options. Three different toy robots emerge from that same template along gently curved connecting trails: different colours and poses, clearly sharing the same basic design. Show class versus instances, not random unrelated toys. Tactile clay and paper textures, friendly shapes, vivid yellow, blue, mint and coral, soft natural light, detailed full learning environment, not isolated icons. Exact short labels only \"Class\" on the blueprint and \"Objects\" above the three robots. No other text, no logo, no browser frame.",
+    "originalFile": "exec-e11a8a41-163b-4c04-82f8-cbc02959e523.png",
+    "output": "public/assets/experience/iei/dossier/platform/scenes-v1/stack-oop-objects-v1.webp"
+  },
+  {
+    "id": "stack-object-detection-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: wide 16:9 conceptual learning illustration for a portfolio, not an actual platform screenshot. Primary request: colourful child friendly lesson about object detection. A large illustrated playground scene on a learning canvas has a cat, a dog and a ball in separate positions. Carefully draw one thin rounded detection bounding box tightly enclosing each of those three objects with exact short labels \"Cat\", \"Dog\", \"Ball\" attached to the correct boxes. Picture examples sit on small cards along the edge, suggesting learning from familiar objects. Attractive high quality 3D cartoon game environment, lush grass, bright pastel blue sky, orange and turquoise learning accents, clearly visible animals and object localisation, richly illustrated and inviting for children. No percentages, no extra text, no brand, no browser frame, no additional panels, not icons or a generic abstract neural network.",
+    "originalFile": "exec-32ef334b-9696-492b-ad03-f44bb36ec6a6.png",
+    "output": "public/assets/experience/iei/dossier/platform/scenes-v1/stack-object-detection-v1.webp"
+  },
+  {
+    "id": "stack-data-ai-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: wide 16:9 conceptual illustration for a child friendly AI learning portfolio gallery, not a software screenshot. Primary request: visualise learning patterns from data and a simple layered AI model in an accessible playful way. In a colourful educational 3D world, many small picture cards of cats, dogs, birds, fruits and shapes are visibly organised into clusters, fed through three successive layers of softly lit connected nodes, then a new bird card is matched to the bird group. The picture cards and teaching sequence are the main subjects, not just a network icon. The clusters represent data organisation and pattern discovery, the layered model suggests deep learning. Friendly toy materials, crisp visual detail, airy cream and pale blue environment, vivid mint, coral and yellow accents. Clear left to right conceptual flow but one coherent scene. No text, numbers, logos, browser chrome or fake statistics.",
+    "originalFile": "exec-96469b2c-730b-4c67-9882-6a482f77d459.png",
+    "output": "public/assets/experience/iei/dossier/platform/scenes-v1/stack-data-ai-v1.webp"
+  },
+  {
+    "id": "vr-chemistry-experiment-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: wide 16:9 illustrative reconstruction of a remembered educational VR scene, not an actual app screenshot. Primary request: first person close view of doing a simple chemistry experiment inside an immersive virtual laboratory. Foreground virtual hands manipulate a glass dropper above a transparent beaker; a contained colourful liquid reaction bubbles gently and changes colour, with a few enlarged illustrative molecules floating nearby to help understand what happens. Bench, instruments and a complete science room surround the viewer with strong realistic depth. Sophisticated real-time 3D educational game render, convincing glass and liquid, readable objects, welcoming neutral daylight and restrained teal/violet lab accents. A safe guided educational context, no explosions or fire, no specific chemical names, recipes, numbers, text, menus, logos, app branding or headset border. Not an icon or flat diagram.",
+    "originalFile": "exec-798bf140-b113-4299-a025-b410c63d6f4d.png",
+    "output": "public/assets/experience/iei/dossier/vr/scenes-v1/vr-chemistry-experiment-v1.webp"
+  },
+  {
+    "id": "vr-cell-world-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: landscape 16:9 conceptual reconstruction of an immersive educational VR biology experience for a portfolio, not a screenshot. Primary request: first person journey inside an enlarged living animal cell, as though a learner has entered a microscopic world and can move through it. A huge translucent nucleus with visible nucleolus is deeper in the room-like cytoplasm; curved endoplasmic reticulum membranes, several mitochondria with visible inner folds, vesicles and tiny ribosome dots populate the surrounding space. Clear biological forms at exaggerated educational scale, simplified but structurally plausible. A gently glowing route through the cytoplasm invites exploration without a real floor or spaceship walls. Rich detailed premium real-time 3D science visualisation, softly translucent organic materials, turquoise, violet, peach and warm light, beautiful volumetric depth and sense of presence. No text, labels, menus, logos, fake app interface, blood or gore. Not a microscope photo, not a flat cutaway diagram or icon.",
+    "originalFile": "exec-b8853abb-5268-423e-94de-349aaf2004d2.png",
+    "output": "public/assets/experience/iei/dossier/vr/scenes-v1/vr-cell-world-v1.webp"
+  },
+  {
+    "id": "vr-bacteria-world-v1",
+    "generator": "Built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: wide 16:9 illustrative reconstruction of an educational VR microscopic world, not a real application screenshot. Primary request: immersive first person exploration among enlarged bacteria and cells at microscopic scale. The viewer travels through a softly lit watery microenvironment with several clearly visible rod shaped bacteria with short pili, some with delicate flagella, round bacterial clusters and translucent nearby cell membranes. Convey a complete surrounding microscopic world with near and far organisms, a sense of movement and discovery, not a static isolated specimen or diagram. Premium detailed real-time 3D educational science art, biologically inspired simplified forms, soft teal, coral, amber and violet translucent textures, subtle floating particles, inviting wonder rather than horror. No human faces, text, labels, logos, menus, headset frames, gore or fake measurements.",
+    "originalFile": "exec-4fef7737-50fb-47c9-96c7-e48b14c1a9c1.png",
+    "output": "public/assets/experience/iei/dossier/vr/scenes-v1/vr-bacteria-world-v1.webp"
+  }
+]
