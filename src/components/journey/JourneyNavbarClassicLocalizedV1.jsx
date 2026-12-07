@@ -6,7 +6,8 @@ import LanguageSwitchV1 from "../../i18n/LanguageSwitchV1";
 import { styles } from "../../styles";
 import { linkedin, whatsapplogo } from "../../assets";
 import logoA1 from "../../assets/logoA1.png";
-import cv from "../../assets/pdffile/AmmarSayariResume26-11v2.pdf";
+// CV action disabled; import preserved for restoration:
+// import cv from "../../assets/pdffile/AmmarSayariResume26-11v2.pdf";
 import TravelStationSpacecraftIconV2 from "./TravelStationSpacecraftIconV2";
 
 const JourneyNavbarClassicLocalizedV1 = ({
@@ -83,6 +84,7 @@ const JourneyNavbarClassicLocalizedV1 = ({
               </p>
             </button>
 
+            {/* CV action disabled; original desktop button preserved:
             <button
               type="button"
               onClick={() => window.open(cv, "_blank")}
@@ -91,6 +93,7 @@ const JourneyNavbarClassicLocalizedV1 = ({
             >
               <p className="text-white text-[14px] font-bold">CV</p>
             </button>
+            */}
             <button
               type="button"
               onClick={() =>
@@ -166,6 +169,7 @@ const JourneyNavbarClassicLocalizedV1 = ({
                 <span>{t("nav.home")}</span>
               </button>
 
+              {/* CV action disabled; original mobile button preserved:
               <button
                 type="button"
                 onClick={() => openMobileAction(cv)}
@@ -173,6 +177,7 @@ const JourneyNavbarClassicLocalizedV1 = ({
                 <span className="journey-topbar-v2__mobile-action-mark">CV</span>
                 <span>{t("nav.resume")}</span>
               </button>
+              */}
 
               <button
                 type="button"
