@@ -8,6 +8,15 @@ import {
   readSavedLocale, saveLocale, translateV1,
 } from "../src/i18n/localeUtilsV1.js";
 
+test("Education displays the 2019–2023 university range in both languages", async () => {
+  for (const locale of ["en", "ar"]) {
+    assert.ok(translateV1(locale, "education.meta").includes("2019–2023"));
+    assert.ok(translateV1(locale, "education.meta").includes("4.04 / 5"));
+  }
+  const component = await readFile(new URL("../src/components/EducationLocalizedV1.jsx", import.meta.url), "utf8");
+  assert.ok(component.includes('<bdi dir="ltr">2019–2023</bdi>'));
+});
+
 test("English and Arabic have complete, nonempty UI dictionaries", () => {
   assert.deepEqual(Object.keys(stringsV1.ar).sort(), Object.keys(stringsV1.en).sort());
   for (const locale of ["en", "ar"]) {

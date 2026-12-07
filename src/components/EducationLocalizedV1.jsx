@@ -27,7 +27,7 @@ const EducationLocalizedV1 = () => {
               {t("education.degree")}
             </h3>
             <p className="education-v2__meta">
-              {isArabic ? <>{t("home.university")} · <bdi dir="ltr">2024</bdi> · المعدل <bdi dir="ltr">4.04 / 5</bdi></> : t("education.meta")}
+              {isArabic ? <>{t("home.university")} · <bdi dir="ltr">2019–2023</bdi> · المعدل <bdi dir="ltr">4.04 / 5</bdi></> : t("education.meta")}
             </p>
             <p className="education-v2__overview">
               {t("education.overview")}
