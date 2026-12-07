@@ -1,0 +1,18 @@
+.experience-slider-v4 .experience-slider-v4__gallery {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  width: auto;
+  min-width: 0;
+  padding-inline: .75rem;
+  font-size: .74rem;
+  line-height: 1.4;
+}
+.experience-slider-v4__gallery svg { width: 17px; height: 17px; flex-shrink: 0; color: #1ebbd7; }
+@media (max-width: 767px) {
+  .experience-slider-v4 .experience-slider-v3__controls { flex-wrap: wrap; gap: .45rem; }
+  .experience-slider-v4 .experience-slider-v3__controls > div { width: 100%; }
+  .experience-slider-v4 .experience-slider-v4__gallery { flex: 1; padding-inline: .5rem; font-size: .7rem; }
+  .experience-slider-v4 .experience-slider-v3__controls > span { margin-inline-start: auto; }
+}

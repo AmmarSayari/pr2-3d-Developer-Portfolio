@@ -1,0 +1,31 @@
+.experience-gallery-v4__dialog { width: min(1120px,100%); background: rgba(244,241,222,.035); }
+.experience-gallery-v4__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(244,241,222,.28); }
+.experience-gallery-v4__header h3 { font-size: clamp(1.2rem,2.5vw,1.65rem); color: #f4f1de; font-weight: 600; }
+.experience-gallery-v4__grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; margin-top: 1.2rem; }
+.experience-gallery-v4__grid > button { min-width: 0; padding: .35rem; border: 1px solid rgba(244,241,222,.22); background: rgba(244,241,222,.025); cursor: pointer; }
+.experience-gallery-v4__grid > button:hover { border-color: #1ebbd7; background: rgba(30,187,215,.09); }
+.experience-gallery-v4__grid button > span { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #080b0d; }
+.experience-gallery-v4__grid img { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.experience-gallery-v4__viewer { margin-top: 1.2rem; }
+.experience-gallery-v4__image { position: relative; height: min(64vh,720px); height: min(64dvh,720px); overflow: hidden; background: #080b0d; border: 1px solid rgba(244,241,222,.18); }
+.experience-gallery-v4__image img { display: block; position: absolute; width: 100%; height: 100%; object-fit: contain; }
+.experience-gallery-v4__controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; margin-top: .8rem; }
+.experience-gallery-v4__controls > div { display: flex; align-items: center; gap: .8rem; }
+.experience-gallery-v4__controls button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 42px; min-height: 42px; padding: .55rem .75rem; color: #f4f1de; border: 1px solid rgba(244,241,222,.48); border-radius: 3px; background: rgba(244,241,222,.12); font-size: .8rem; cursor: pointer; }
+.experience-gallery-v4__controls > div button { padding: .4rem; font-size: 1.2rem; }
+.experience-gallery-v4__controls button:hover { border-color: #1ebbd7; background: rgba(30,187,215,.18); }
+.experience-gallery-v4__controls svg { width: 17px; height: 17px; color: #1ebbd7; }
+.experience-gallery-v4__controls > div > span { color: rgba(244,241,222,.7); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.experience-gallery-v4 button:focus-visible { outline: 2px solid #1ebbd7; outline-offset: 3px; }
+.experience-gallery-v4__grid span.is-stackjunior,
+.experience-gallery-v4__image.is-stackjunior { background: #ffcc00; }
+.experience-gallery-v4__grid span.is-stackjunior img { padding: 7%; }
+.experience-gallery-v4__image.is-stackjunior img { padding: 7%; }
+@media (max-width: 767px) {
+  .experience-gallery-v4__grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .65rem; }
+  .experience-gallery-v4__header { gap: .6rem; }
+  .experience-gallery-v4__header .experience-orbital-v2__close { min-width: 44px; min-height: 44px; }
+  .experience-gallery-v4__controls button { min-width: 44px; min-height: 44px; }
+  .experience-gallery-v4__controls > div { gap: .55rem; }
+  .experience-gallery-v4__image { height: min(62dvh,calc(100dvh - 210px)); }
+}

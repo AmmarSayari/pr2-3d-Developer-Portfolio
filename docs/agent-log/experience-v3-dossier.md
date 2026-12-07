@@ -1,0 +1,37 @@
+# Experience V3: Evidence Dossier
+
+- Added a bilingual dossier with the nine work areas in the approved resume order.
+- Media actions depend on the selected area and its actual assets; text-only areas have no filler buttons.
+- Reused existing photos, videos, sharp glass panels, and media styling; added a preview frame from the original website walkthrough.
+- Preserved the original section and media records. The orbit is copied below the dossier with its existing movement and interaction.
+- Kept the existing employment dates; hypothetical timeline and review-bank prompts were not applied.
+- Phone layout uses a compact work-area selector and stacked content.
+- Applied the approved Editorial Notes treatment only to resume points 1, 6, 7, and 9, using a reusable component with larger text, a side icon, and a cyan rule in both languages.
+- Verified the build, focused lint, 16 tests, English/Arabic layouts, all nine phone states, the four editorial layouts at narrow phone width, and media dialogs/playback. No commit or push.
+- Added image sliders only to areas 2 and 5, with three images each, glass controls, a three second timer, media-only hover/focus pause, and selectable full-size galleries.
+- Used credited StackJunior/Meta references plus a clearly identified educational subject illustration. Kept reference imagery separate from original IEI evidence; source details are beside the new assets.
+- Checked English/Arabic galleries at desktop, tablet, and 320/390px phone widths, image loading, timed advance, hover pause, keyboard focus, Escape/backdrop dismissal, and focus return. Build, focused lint, and 17 tests pass; no commit or push.
+- Expanded the learning content from the user's recollections, and added the matching details to the Plan D working Google Doc.
+- Added a separate V4 image collection: official StackJunior identity plus five colourful coding/AI scenes, and four immersive VR chemistry/biology scenes. Active galleries now contain seven and six images; V3 references remain preserved.
+- Saved nine optimized illustrations with bilingual disclosure, provenance, and the complete generation prompt set. Checked all selections and English/Arabic layouts at desktop, tablet, and 320/390px widths. Build, focused lint, and 18 tests pass; no commit or push.
+- Added V5 collections with nine images per gallery: seven 2D learning activities for StackJunior and seven simpler VR simulation concepts, plus the existing references. Previous collections and assets remain preserved.
+- Saved the new image/prompt set separately in scenes-v2; gallery mechanics and card styling are unchanged. Verified all eighteen selections and image loads, bilingual switching, wraparound, and responsive layouts. Build, focused lint, and 19 tests pass; no commit or push.
+- Expanded StackJunior's contribution in English/Arabic to include substantial program-content, learning-plan, syllabus, and technical-change work with the StackJunior team. Synced the Plan D draft; images and design unchanged. Build, focused lint, and 20 tests pass; no commit or push.
+- Shortened the published StackJunior contribution in both languages and removed the school-delivery comparison. Kept the fuller planning notes and all media unchanged.
+- Condensed StackJunior's platform overview to one sentence in English/Arabic, removing the detailed topic list and animal example from the overview only.
+- Added slider V4 for areas 2 and 5: Gallery now sits beside the arrows, the pause button is omitted, and image titles/descriptions/credits are shown only inside the gallery. Preserved slider V3; automatic timing and hover/focus pause remain.
+- Verified the new controls and gallery access in English/Arabic on desktop and 320px phones. Build, focused lint, and 21 tests pass; no commit or push.
+- Added gallery V4: a clean thumbnail grid first, click to enlarge, no explanatory text, and the simple Gallery label. Preserved the previous gallery and image-source records.
+- Verified English/Arabic, desktop/tablet/phone layouts, navigation, keyboard focus, and dismissal. Build, focused lint, and 22 tests pass; no commit or push.
+- Replaced banners in areas 3, 4, and 8 with a reusable inline video player, native controls, and a fullscreen button with large-dialog fallback. Original banner markup/assets remain preserved; gallery and extra clips stay available.
+- Videos pause when hidden, switched out, or covered by another media view. Checked all three videos, playback, enlargement, English/Arabic, and 320px layout. Build, focused lint, and 24 tests pass; no commit or push.
+- Disabled the duplicate fullscreen button, keeping only each video's native controls. The custom control remains commented for reference.
+- Reused the same simple grid-first gallery from area 2 for the original expo and school photos in areas 3 and 4. Click-to-enlarge behavior is shared; original media and extra-clip views remain unchanged.
+- Verified both photo grids and enlargement, English/Arabic, desktop/phone, and focus return. Build, focused lint, and 25 tests pass; no commit or push.
+- Moved Gallery and Extra clips directly beneath the main videos in areas 3 and 4, before their text. Button styling and behavior are unchanged.
+- Reworded the summary opening to emphasize the IT Specialist role in IEI's Riyadh office, keeping the rest of the summary unchanged in both languages.
+- Commented out the Experience employment-date display, keeping Riyadh visible and the original date records intact.
+- Moved Riyadh beside the company name; the separate location/date line remains commented out.
+- Moved Expo and School Collaboration to the first two positions in both language layouts and the phone selector; remaining areas keep their relative order. Expo is the initial selection. Original resume-order content records remain preserved.
+- Release review passed: build, changed-file lint, 26 tests, and production Chrome checks at 320/390/768/1024/1440/1920px in English/Arabic. Verified main videos, clips, four galleries, keyboard focus, slideshow timing, CV disablement, and destination travel; no browser console errors.
+- Approved release is grouped into separate navigation, asset, and Experience implementation commits. Legacy sections and prior variants remain preserved.

@@ -8,7 +8,9 @@ import { usePortfolioLocaleV1 } from "../../i18n/PortfolioLocaleProviderV1";
 // import Contact from "../Contact";
 import ContactSignalConsoleLocalizedV1 from "../contact-v2/ContactSignalConsoleLocalizedV1";
 import EducationLocalizedV1 from "../EducationLocalizedV1";
-import ExperienceOrbitalLocalizedV1 from "../experience-v2/ExperienceOrbitalLocalizedV1";
+// Original orbit-led Experience preserved for rollback:
+// import ExperienceOrbitalLocalizedV1 from "../experience-v2/ExperienceOrbitalLocalizedV1";
+import ExperienceDossierV3 from "../experience-v3/ExperienceDossierV3";
 // Home before the Projects action is preserved:
 // import Hero from "../Hero";
 // Previous Full-stack developer wording preserved in HomeProjectsV2:
@@ -236,7 +238,8 @@ const PortfolioJourneyLocalizedV1 = () => {
       case "education":
         return <EducationLocalizedV1 />;
       case "experience":
-        return <ExperienceOrbitalLocalizedV1 />;
+        // Previous section preserved: return <ExperienceOrbitalLocalizedV1 />;
+        return <ExperienceDossierV3 />;
       case "projects":
         // Legacy Projects render preserved: return <Works />;
         return <WorksLocalizedV1 />;
