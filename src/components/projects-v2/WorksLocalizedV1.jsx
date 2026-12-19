@@ -5,6 +5,7 @@ import { usePortfolioLocaleV1 } from "../../i18n/PortfolioLocaleProviderV1";
 import { getLocalizedProjectsV1 } from "../../i18n/localizedContentV1";
 import ProjectPartCardLocalizedV1 from "./ProjectPartCardLocalizedV1";
 import SawlahShowcaseLocalizedV1 from "./SawlahShowcaseLocalizedV1";
+import PortfolioEditions from "./PortfolioEditions";
 import "./WorksIvoryCommandV2.css";
 
 const WorksLocalizedV1 = () => {
@@ -24,7 +25,9 @@ const WorksLocalizedV1 = () => {
                 <p className="projects-ivory-v2__project-description">{project.description}</p>
               </div>
             </header>
-            {project.layout === "sawlah-showcase-v1" ? (
+            {project.localizationKey === "interfaces" ? (
+              <PortfolioEditions editions={project.apps} isArabic={isArabic} />
+            ) : project.layout === "sawlah-showcase-v1" ? (
               <SawlahShowcaseLocalizedV1 project={project} />
             ) : (
               <div className="projects-ivory-v2__parts">
@@ -33,7 +36,7 @@ const WorksLocalizedV1 = () => {
                 ))}
               </div>
             )}
-            <footer className="projects-ivory-v2__project-footer">
+            {project.achievements && <footer className="projects-ivory-v2__project-footer">
               <div className="projects-ivory-v2__achievement">
                 <span>{project.achievement_label || t("projects.achievement")}</span>
                 <p>{project.achievements}</p>
@@ -41,7 +44,7 @@ const WorksLocalizedV1 = () => {
               <button type="button" className="projects-ivory-v2__details" disabled title={t("projects.detailsLater")}>
                 {t("projects.details")}<span aria-hidden="true">{isArabic ? "↖" : "↗"}</span>
               </button>
-            </footer>
+            </footer>}
           </article>
         ))}
       </div>

@@ -5,10 +5,10 @@ import { createHash } from "node:crypto";
 import umbrellaProject, { umbrellaSolutionsArabicV1 } from "../src/components/projects-v2/umbrellaSolutionsProjectV1.js";
 import { localizeProjectRecord } from "../src/i18n/localeUtilsV1.js";
 
-test("Umbrella sits immediately below Ballot without reordering existing projects", async () => {
+test("Portfolio editions sit between Ballot and Umbrella without reordering existing projects", async () => {
   const source = await readFile(new URL("../src/i18n/localizedContentV1.js", import.meta.url), "utf8");
   const entries = source.match(/const projectEntries = ([\s\S]*?);/)[1];
-  assert.deepEqual([...entries.matchAll(/\["([^"]+)",/g)].map((match) => match[1]), ["malafa", "sawlah", "ballot", "umbrella", "legacy", "ecommerce", "spare"]);
+  assert.deepEqual([...entries.matchAll(/\["([^"]+)",/g)].map((match) => match[1]), ["malafa", "sawlah", "ballot", "interfaces", "umbrella", "legacy", "ecommerce", "spare"]);
   assert.ok(source.includes("umbrella: umbrellaSolutionsArabicV1"));
 });
 

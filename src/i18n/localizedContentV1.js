@@ -7,11 +7,17 @@ import legacyPortfolioProjectV3 from "../components/projects-v2/legacyPortfolioP
 import { ieiExperienceCompanyV2, ieiExperienceStoriesV2 } from "../components/experience-v2/experienceContentV2";
 import { experienceCompanyArabicV1, experienceStoriesArabicV1, projectsArabicV1 } from "./contentArabicV1";
 import { localizeProjectRecord } from "./localeUtilsV1";
+import { editions } from "../editions";
 
 const projectEntries = [
   ["malafa", malafaTechProjectV2],
   ["sawlah", sawlahProjectV3],
   ["ballot", ballotProjectV1],
+  ["interfaces", {
+    name: "One Portfolio, Four Interfaces",
+    description: "Explore the same work through four different ways of travelling between sections.",
+    apps: editions,
+  }],
   ["umbrella", umbrellaSolutionsProjectV1],
   ["legacy", legacyPortfolioProjectV3],
   ["ecommerce", projects2[0]],
@@ -19,7 +25,14 @@ const projectEntries = [
 ];
 
 // Preserve the original six overlays; the new project's copy stays with its data.
-const projectCopiesArabicV2 = { ...projectsArabicV1, umbrella: umbrellaSolutionsArabicV1 };
+const projectCopiesArabicV2 = {
+  ...projectsArabicV1,
+  interfaces: {
+    name: "ملف أعمال واحد بأربع واجهات",
+    description: "استكشف أعمالي بأربع طرق مختلفة للتنقّل بين الأقسام.",
+  },
+  umbrella: umbrellaSolutionsArabicV1,
+};
 
 export const getLocalizedProjectsV1 = (locale) => projectEntries.map(([key, project]) =>
   localizeProjectRecord(project, locale === "ar" ? projectCopiesArabicV2[key] : undefined, key),
