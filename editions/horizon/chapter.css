@@ -1,0 +1,556 @@
+/* Loaded only alongside the production chapters. The underlying frame owns scrolling. */
+.portfolio-journey-v2[data-destination] {
+  --ember: #ffbf82;
+  --ice: #1ebbd7;
+  --paper: #f4f1de;
+  --veil: #040506db;
+  --limb: linear-gradient(90deg,transparent,#ffaf6359 19%,#fff2ce 42%,#ffad69 47%,#1ebbd76b 77%,transparent);
+  --inward: 90deg;
+  &:dir(rtl) { --inward: 270deg }
+
+  /* Split the production controls across the same two bearings as Home.
+     The transparent space between controls passes clicks to the page. */
+  --gutter: clamp(18px,4vw,84px);
+  --top: clamp(12px,4vh,50px);
+  --brass: linear-gradient(115deg,#201611ce,#000c 52%,#021215cf);
+  & .journey-docking-navbar-v2 > nav.journey-topbar-v2:first-child {
+    position: absolute;
+    top: var(--top) !important;
+    left: var(--gutter) !important;
+    right: var(--gutter) !important;
+    width: auto !important;
+    max-width: none;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    pointer-events: none;
+    &::after { content: none }
+    & > div { width: 100%; max-width: none }
+    & button { pointer-events: auto; cursor: pointer; margin: 0 }
+    & button:focus-visible {
+      outline: 2px solid var(--ice);
+      outline-offset: 3px;
+    }
+    & .journey-topbar-v2__desktop-content,
+    & .portfolio-language-switch-v1,
+    & .journey-topbar-v2__mobile-toggle {
+      border-radius: 7px 19px 7px 19px;
+      border: 1px solid #f4f1de38;
+      background: var(--brass);
+      box-shadow: inset 0 1px #ffc58245,inset 0 -1px #1ebbd74a;
+      backdrop-filter: blur(6px);
+    }
+    & .journey-topbar-v2__desktop-content {
+      width: 278px;
+      padding-inline: 6px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      /* A filter here would trap the absolutely positioned language switch. */
+      backdrop-filter: none;
+      & > button:not(.portfolio-language-switch-v1) {
+        padding: 0;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 10px;
+        transition: background .18s;
+        &::before { content: none }
+        & img { width: 24px; height: 24px; object-fit: contain }
+        &:first-child {
+          display: flex;
+          flex: 1;
+          gap: 4px;
+          margin-inline-end: 2px;
+          & p {
+            display: flex;
+            white-space: nowrap;
+            letter-spacing: normal;
+            font: 600 14px/1.3 Poppins,Arial,sans-serif;
+            color: var(--paper);
+            &:lang(ar) { font: 600 16px/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif }
+          }
+        }
+        &:first-child img { width: 34px; height: 34px }
+        &:hover { background: #1ebbd739 }
+      }
+    }
+    & .portfolio-language-switch-v1 {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      display: flex;
+      align-items: center;
+      width: max-content;
+      height: 42px;
+      min-height: 0;
+      padding: 0 14px;
+      gap: 11px;
+      backdrop-filter: none;
+      color: var(--paper);
+      font: 600 13px Poppins,Arial,sans-serif;
+      /* The button keeps its localized action label. Its original span
+         supplies the divider between the two visible language names. */
+      & > span {
+        width: 1px;
+        height: 13px;
+        overflow: hidden;
+        font-size: 0;
+        background: #f4f1de52;
+      }
+      &::before {
+        content: "EN";
+        font: 600 13px Poppins,Arial,sans-serif;
+        direction: ltr;
+      }
+      &::after {
+        content: "العربية";
+        font: 600 16px "IBM Plex Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;
+        direction: rtl;
+      }
+      &:dir(rtl) { flex-direction: row-reverse }
+      &:lang(en)::before, &:lang(ar)::after { color: var(--ice) }
+      &:is(:hover,:focus-visible) { border-color: var(--ice); background: var(--brass) }
+      &:focus-visible { outline-offset: 5px }
+    }
+    & .journey-topbar-v2__mobile-actions[hidden] { display: none !important }
+    @media (max-width: 640px) {
+      & .portfolio-language-switch-v1 { height: 40px }
+      &.is-mobile-open {
+        width: auto !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0;
+        box-shadow: none;
+      }
+      & .journey-topbar-v2__mobile-toggle,
+      &.is-mobile-open .journey-topbar-v2__mobile-toggle {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0;
+        gap: 0;
+        flex: none;
+        display: grid;
+        place-items: center;
+        grid-template-columns: 1fr;
+        & > span, & img { display: none !important }
+        & b { font: 28px/1 Arial; color: var(--paper); width: 36px }
+        &:hover { border-color: var(--ice) }
+      }
+      & #journey-mobile-profile-actions.is-open:not([hidden]) {
+        position: absolute;
+        inset-block-start: 46px;
+        inset-inline-start: 0;
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        width: max-content;
+        max-height: none;
+        overflow: visible;
+        padding: 4px;
+        gap: 2px;
+        border-radius: 12px;
+        border: 1px solid #f4f1de44;
+        background: #030709f7;
+        & button {
+          position: relative;
+          display: grid;
+          place-items: center;
+          justify-content: center;
+          width: 36px;
+          height: 36px;
+          min-height: 36px;
+          padding: 0;
+          border: 0;
+          border-radius: 10px;
+          background: transparent;
+          &:first-child::before {
+            content: "";
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: url("/src/assets/logoA1.png") center/contain no-repeat;
+          }
+          & img { width: 24px; height: 24px }
+          /* Preserve the accessible names of all three production buttons. */
+          & > span {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+          }
+          &:is(:hover,:focus-visible) {
+            background: #1ebbd742;
+            outline: 2px solid var(--ice);
+            outline-offset: 0;
+          }
+        }
+      }
+    }
+  }
+  @media (max-width: 640px) { --top: max(8px,env(safe-area-inset-top)) }
+  @media (max-height: 600px) { --top: max(5px,env(safe-area-inset-top)) }
+
+  /* Azimuth scale. Home is a detached return key, never a stop on the scale. */
+  & .journey-station-v2--desktop {
+    width: min(calc(100% - 40px),740px);
+    bottom: max(14px,env(safe-area-inset-bottom));
+    padding: 8px 16px 9px;
+    border: 1px solid #f4f1de33;
+    border-radius: 6px 26px;
+    background: linear-gradient(122deg,#130f0aee,#030507ed 42%,#021012eb);
+    box-shadow: 0 10px 38px #000b,inset 0 -1px #1ebbd74a;
+    backdrop-filter: blur(15px);
+  }
+  & .journey-station-v2__heading {
+    margin: 0 4px 5px;
+    color: var(--ember);
+    font-size: .64rem;
+    gap: 8px;
+  }
+  & .journey-station-v2__location { margin-inline: auto 0; color: #f4f1debc }
+  & .journey-station-v2__route {
+    display: grid;
+    grid-template-columns: 1.05fr repeat(4,1fr);
+    align-items: center;
+  }
+  & .journey-station-v2__route-line { display: none }
+  & .journey-station-v2__route-part {
+    position: relative;
+    &:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      border-block-start: 1px solid #f4f1de48;
+      background: repeating-linear-gradient(90deg,#f4f1de59 0 1px,transparent 1px 9px);
+      pointer-events: none;
+    }
+    &:first-child { margin-inline-end: 18px }
+  }
+  & .journey-station-v2__stop {
+    width: 100%;
+    min-height: 44px;
+    min-width: 0;
+    font-size: .81rem;
+    font-weight: 500;
+    color: #f4f1dece;
+    justify-content: center;
+    gap: 5px;
+    transition: background .22s,color .22s;
+    &:is(:hover,:focus-visible,.is-target,.is-active) { color: var(--paper); background: #1ebbd712 }
+    &.is-active { color: var(--ice); font-weight: 700 }
+  }
+  & .journey-station-v2__stop .journey-station-v2__stop-dot {
+    width: 2px; height: 9px; background: #f4f1dea8;
+    border-radius: 0; border: 0; box-shadow: none; transform: none;
+  }
+  & .journey-station-v2__stop:is(.is-active,:hover,:focus-visible) .journey-station-v2__stop-dot {
+    width: 12px;
+    clip-path: polygon(0 0,50% 100%,100% 0,50% 30%);
+    background: var(--ember);
+  }
+  & .journey-station-v2__route-part:first-child .journey-station-v2__stop,
+  & .journey-station-v2__mobile-stop:first-child {
+    color: var(--ember);
+    background: linear-gradient(var(--inward),#ffbc761c,#ffbc7605);
+    border: 1px solid #ffbf825c;
+    border-radius: 4px 16px;
+    flex-direction: row;
+    gap: 10px;
+    &:hover { border-color: var(--ember); color: var(--paper) }
+    /* A roof and open doorway cut from the amber return mark. */
+    &::before {
+      content: "";
+      display: block;
+      width: 17px;
+      height: 17px;
+      background: currentColor;
+      clip-path: polygon(0 44%,50% 0,100% 44%,91% 52%,86% 48%,86% 95%,61% 95%,61% 61%,39% 61%,39% 95%,14% 95%,14% 48%,9% 52%);
+    }
+    & .journey-station-v2__stop-dot { display: none }
+  }
+  & :is(.journey-station-v2__stop,.journey-station-v2__mobile-stop,.journey-station-v2__mobile-trigger,.journey-station-v2__mobile-sheet-heading button):focus-visible {
+    outline: 2px solid var(--ice);
+    outline-offset: 2px;
+  }
+  @media (min-width: 1420px) and (min-height: 580px) {
+    & .portfolio-journey-v2__content { padding-inline-start: clamp(0px,1660px - 100vw,182px) }
+    & .journey-station-v2--desktop {
+      inset: 52% auto auto;
+      inset-inline-start: clamp(14px,1.55vw,42px);
+      width: 164px;
+      transform: translateY(-50%);
+      padding: 19px 12px 15px;
+      border-radius: 34px 5px 34px 5px;
+    }
+    & .journey-station-v2__heading {
+      flex-wrap: wrap;
+      margin: 0 0 13px;
+      gap: 5px;
+      justify-content: center;
+    }
+    & .journey-station-v2__location { width: 100%; text-align: center; letter-spacing: normal }
+    & .journey-station-v2__route { grid-template-columns: 1fr }
+    & .journey-station-v2__route-part {
+      &:first-child { margin: 0 0 16px }
+      &:not(:first-child)::before {
+        inset: 0 auto;
+        inset-inline-start: 0;
+        height: auto;
+        width: 8px;
+        border-block: none;
+        border-inline-start: 1px solid #f4f1de66;
+        background: repeating-linear-gradient(#f4f1de66 0 1px,transparent 1px 8px);
+      }
+      &:not(:first-child) .journey-station-v2__stop {
+        min-height: 56px;
+        text-align: start;
+        flex-direction: row;
+        justify-content: start;
+        gap: 10px;
+        padding-inline-start: 6px;
+        & .journey-station-v2__stop-dot { width: 14px; height: 1px }
+        &:is(.is-active,:hover,:focus-visible) .journey-station-v2__stop-dot {
+          height: 12px; clip-path: polygon(0 0,100% 50%,0 100%,25% 50%);
+          &:dir(rtl) { scale: -1 1 }
+        }
+      }
+    }
+  }
+  @media (max-width: 767px) {
+    & .journey-station-v2__mobile-trigger {
+      left: 50%; right: auto; transform: translateX(-50%);
+      width: min(calc(100% - 30px),365px);
+      border: 1px solid #f4f1de44;
+      border-radius: 6px 24px;
+      background: var(--brass),#030505f2;
+      box-shadow: 0 10px 32px #0009,inset 0 -1px #1ebbd757;
+      padding-inline: 16px;
+      gap: 6px;
+      &::before {
+        content:""; width: 30px; height: 10px; position: absolute;
+        top: 0; left: calc(50% - 15px);
+        background: repeating-linear-gradient(90deg,#ffbf8277 0 1px,transparent 1px 7px);
+        clip-path: polygon(0 0,100% 0,50% 100%);
+      }
+    }
+    & .journey-station-v2__mobile-location small { color: #f4f1debc }
+    & .journey-station-v2__mobile-open > span { color: var(--ember); font-size: 1.2rem }
+    & .journey-station-v2__backdrop { background: #000a }
+    & .journey-station-v2__mobile-sheet {
+      inset-inline: 10px;
+      margin-inline: auto;
+      max-width: 440px;
+      border: 1px solid #f4f1de45;
+      border-block-start-color: #ffbf8288;
+      background: linear-gradient(125deg,#1a1009f7,#030607fa 45%,#071215fa);
+      border-radius: 34px 8px 0 0;
+      padding-inline: 20px;
+    }
+    & .journey-station-v2__mobile-route::before { content: none }
+    & .journey-station-v2__mobile-stop {
+      min-height: 56px;
+      text-align: start;
+      color: #f4f1ded6;
+      padding-inline: 14px;
+      &:first-child {
+        display: flex;
+        min-height: 50px;
+        margin-bottom: 16px;
+        & > span:last-child { margin-inline-start: auto }
+        & .journey-station-v2__mobile-number { width: auto; padding-inline-end: 10px }
+      }
+      &:not(:first-child)::before {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        width: 9px;
+        border-inline-start: 1px solid #f4f1de55;
+        background: repeating-linear-gradient(#f4f1de55 0 1px,transparent 1px 8px);
+      }
+      &.is-active { color: var(--ice); background: linear-gradient(var(--inward),#1ebbd71c,transparent) }
+      & .journey-station-v2__mobile-number {
+        width: 38px; height: 38px; border: none; border-radius: 0;
+        border-inline-end: 1px solid #f4f1de3b;
+        background: none; box-shadow: none;
+        font: 500 13px monospace; color: var(--ember);
+      }
+      &:dir(rtl) .journey-station-v2__mobile-number {
+        border-right: 0; border-left: 1px solid #f4f1de3b;
+      }
+    }
+  }
+
+  /* The name's serif returns at chapter scale. Keep the Arabic face and spacing. */
+  & :is(.portfolio-journey-v2__chapter,.experience-dossier-v3__heading,.projects-ivory-v2__section-heading,.contact-signal-v2__heading) h2 {
+    color: var(--paper);
+    font-size: clamp(2.65rem,6.35vw,6.4rem);
+    line-height: 1.12;
+    text-shadow: 0 2px 8px #000,0 0 30px #000;
+    overflow-wrap: anywhere;
+    &:lang(en) {
+      font-family: "Times New Roman",serif;
+      font-weight: 400;
+      letter-spacing: -.046em;
+    }
+    &:lang(ar) {
+      font-family: "IBM Plex Sans Arabic",Tahoma,sans-serif;
+      font-weight: 700;
+      letter-spacing: normal;
+      line-height: 1.4;
+    }
+  }
+  & :is(.education-v2__strip,.education-v2__internship,.experience-dossier-v3__layout,
+      .projects-ivory-v2__part,.contact-signal-v2__form) {
+    background: linear-gradient(135deg,#ffb8680c,transparent 40%),var(--veil);
+    border-color: #f4f1de42;
+    box-shadow: inset 0 1px #ffbc8017,inset 0 -1px #1ebbd72a;
+  }
+  & :is(.experience-dossier-v3__summary,.experience-dossier-v3__role-heading,
+        .projects-ivory-v2__project-heading,.contact-signal-v2__details,
+        .projects-ivory-v2__project-footer,.sawlah-showcase-v1__stack) {
+    background: linear-gradient(var(--inward),#000b 0%,#000a 66%,transparent);
+    text-shadow: 0 1px 4px #000,0 0 10px #000;
+  }
+  & :is(.education-v2__strip,.education-v2__internship) {
+    padding-inline: clamp(1rem,3vw,2.4rem);
+    border-inline-start: 1px solid #ffbe8391;
+    border-radius: 0 36px 0 36px;
+  }
+  & .education-v2__strip {
+    background: linear-gradient(var(--inward),#040506eb 15%,#040506ce 65%,#04050635);
+  }
+  & .education-v2__topics span {
+    border: 1px solid #f4f1de36;
+    padding: .28rem .72rem;
+    border-radius: 2rem;
+    background: #0008;
+  }
+  & .education-v2__eclipse { border-top-color: var(--ember); border-bottom-width: 1px }
+  & .education-v2__campus img { box-shadow: 0 0 32px #ff9f544d }
+  & .experience-dossier-v3__index {
+    background: linear-gradient(var(--inward),#000b,#1ebbd70a);
+    border-inline-end-color: #ffb86b47;
+  }
+  & .experience-dossier-v3__index button {
+    border-radius: 0 25px 25px 0;
+    border-inline-start: 2px solid #f4f1de45;
+    &:dir(rtl) { border-radius: 25px 0 0 25px }
+    &.is-active {
+      border-color: transparent;
+      border-inline-start-color: var(--ember);
+      background: linear-gradient(var(--inward),#ff9a4226,#1ebbd713);
+    }
+  }
+  & .experience-dossier-v3__mobile-select select { background: #050708; border-color: #ffbf8277 }
+  & .projects-ivory-v2__project::before,
+  & .contact-signal-v2__divider {
+    height: 2px;
+    background: var(--limb);
+    box-shadow: 0 0 14px #ffb9663d;
+  }
+  & .projects-ivory-v2__section-heading > div > p { color: var(--ice); text-shadow: 0 0 6px #000 }
+  & .projects-ivory-v2__project-heading {
+    padding-inline-start: 1.1rem;
+    border-inline-start: 2px solid var(--ember);
+  }
+  & .projects-ivory-v2__part {
+    border-radius: 0 24px 0 24px;
+    transition: border-color .2s,box-shadow .2s;
+    &:is(:hover,:focus-within) { border-color: #ffbf8280; box-shadow: inset 0 -1px var(--ice) }
+  }
+  & .projects-ivory-v2__carousel-controls button { border-radius: 50%; border-color: #f4f1de69 }
+  & .contact-signal-v2__form {
+    border-inline-end-color: #1ebbd769;
+    background: radial-gradient(ellipse at 95% -4%,#ffb56313,transparent 50%),#060708ed;
+    & :is(input,textarea) {
+      background: #0009;
+      border: 1px solid #f4f1de30;
+      border-bottom-color: #ffbf8266;
+      border-radius: 8px;
+      &:focus { border-color: var(--ice); box-shadow: 0 0 12px #1ebbd726 }
+    }
+    & button { border-radius: 2rem }
+  }
+  & .contact-signal-v2__person > i { box-shadow: 0 0 16px #ffbc706b }
+  /* The soft shadow follows the text as the chapter scrolls. Only the
+     backdrop is masked, so glyphs and interactive elements stay opaque. */
+  & .contact-signal-v2__heading h2 {
+    position: relative;
+    isolation: isolate;
+    --shade-center: 47%;
+    &:dir(rtl) { --shade-center: 53% }
+    &::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: -1;
+      inset-block: clamp(-10rem,-15vh,-6rem);
+      inset-inline-start: -12vw;
+      inset-inline-end: -8vw;
+      background: radial-gradient(ellipse 53% 50% at var(--shade-center) 50%,
+        #000c 0%, #000a 35%, #0007 55%, #0003 75%, transparent 100%);
+    }
+    @media (max-width: 767px) {
+      &::before {
+        inset-block: -11vh;
+        inset-inline-start: -30vw;
+        inset-inline-end: -22vw;
+      }
+    }
+  }
+  @media (min-width: 768px) {
+    &:dir(rtl) .contact-signal-v2__details {
+      position: relative;
+      isolation: isolate;
+      background: transparent;
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        inset: -5rem -7vw;
+        background: linear-gradient(transparent,#000b 5rem,#000c calc(100% - 5rem),transparent);
+        mask-image: linear-gradient(to left,transparent,#000 9vw,#000 78%,transparent);
+      }
+    }
+  }
+  @media (max-width: 767px) {
+    & :is(.projects-ivory-v2__project-heading,.contact-signal-v2__details,.projects-ivory-v2__project-footer) {
+      background: #000a;
+    }
+    & :is(.experience-dossier-v3__summary,.experience-dossier-v3__role-heading) {
+      background: transparent;
+    }
+    & .experience-dossier-v3__heading {
+      position: relative;
+      isolation: isolate;
+      &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        inset: 0 -6vw -3rem;
+        background: linear-gradient(transparent,#0006 4.5rem,#000b 10rem,#000c calc(100% - 3rem),transparent);
+        mask-image: linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+      }
+    }
+    & .journey-station-v2__mobile-open { gap: .35rem }
+    & .journey-station-v2__mobile-sheet-heading { padding-inline: 6px }
+    & .education-v2__strip {
+      border-radius: 0 20px;
+      background: linear-gradient(#0405064d,#040506d9 34%);
+    }
+  }
+}
