@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#010208">
+  <title>03 · Ammar Al-sayari · Observatory</title>
+  <link rel="stylesheet" href="./orbit.css">
+  <script type="module" src="../../brand.js"></script>
+  <script type="module" src="./observatory.js"></script>
+</head>
+<body>
+  <main>
+    <div class="night" aria-hidden="true">
+      <canvas id="gas"></canvas>
+      <canvas id="veil"></canvas>
+      <canvas id="field"></canvas>
+    </div>
+    <header>
+      <amar-dock dir="ltr"></amar-dock>
+      <button type="button" dir="ltr" aria-label="Switch to Arabic">
+        <span lang="en">EN</span><span lang="ar">العربية</span>
+      </button>
+    </header>
+    <div class="signature">
+      <h1 data-ar="عمار الصيعري">Ammar Al-sayari</h1>
+      <p>
+        <svg viewBox="0 0 40 18" fill="currentColor" aria-hidden="true">
+          <path fill="none" stroke="currentColor" d="M2 14 14 4 26 11 38 3"/>
+          <circle cx="2" cy="14" r="2"/><circle cx="14" cy="4" r="3"/>
+          <circle cx="26" cy="11" r="1.8"/><circle cx="38" cy="3" r="2"/>
+        </svg>
+        <span data-ar="مطوّر برمجيات تحت نجوم جدّة">Software developer beneath Jeddah’s stars</span>
+      </p>
+    </div>
+    <nav aria-label="Portfolio">
+      <a href="/#education">
+        <svg viewBox="0 0 220 145" aria-hidden="true"></svg>
+        <span data-ar="التعليم">Education</span>
+      </a>
+      <a href="/#experience">
+        <svg viewBox="0 0 220 145" aria-hidden="true"></svg>
+        <span data-ar="الخبرة">Experience</span>
+      </a>
+      <a href="/#projects">
+        <svg viewBox="0 0 220 145" aria-hidden="true"></svg>
+        <span data-ar="المشاريع">Projects</span>
+      </a>
+      <a href="/#contact">
+        <svg viewBox="0 0 220 145" aria-hidden="true"></svg>
+        <span data-ar="التواصل">Contact</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
