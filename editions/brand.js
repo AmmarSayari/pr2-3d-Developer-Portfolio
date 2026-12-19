@@ -63,6 +63,7 @@ class AmarDock extends HTMLElement {
       const ar=document.documentElement.lang==='ar'
       button.setAttribute('aria-label',ar?'حسابات التواصل':'Social links')
       name.lang=ar?'ar':'en'
+      document.title=ar?'عمار الصيعري | مطوّر برمجيات · amar9dev':'Ammar Al-sayari | Software Developer · amar9dev'
       name.textContent=ar?'عمار الصيعري':'Ammar Al-sayari'
     }
     label()

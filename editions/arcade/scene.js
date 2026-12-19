@@ -15,7 +15,6 @@ function localize(lang){
   const arabic=lang==='ar'
   root.lang=arabic?'ar':'en'
   root.dir=arabic?'rtl':'ltr'
-  document.title=''+(arabic?'عمار الصيعري':'Ammar Al-sayari')+' · Arcade Crossing'
   toggle.setAttribute('aria-label',arabic?'Switch to English':'التبديل إلى العربية')
   find('nav').setAttribute('aria-label',arabic?'معرض الأعمال':'Portfolio')
   portrait.alt=arabic?'عمار الصيعري':'Ammar Al-sayari'

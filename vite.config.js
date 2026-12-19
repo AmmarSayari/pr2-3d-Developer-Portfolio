@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { editions, portfolioDomain } from './src/editions.js'
+import { editions } from './src/editions.js'
+import { portfolioHead } from './src/portfolioSeo.js'
 import routing from './vercel.json'
 
 // Use the production host rules in both dev and preview, including the default.
@@ -24,11 +25,7 @@ export default defineConfig({
     configurePreviewServer: routeEdition,
     transformIndexHtml(_, ctx) {
       if (!ctx.path.endsWith('/index.html')) return
-      return [
-        {tag: 'link', attrs: {rel: 'canonical', href: 'https://' + portfolioDomain + '/'}},
-        {tag: 'link', attrs: {rel: 'icon', href: '/favicon.png'}},
-        {tag: 'meta', attrs: {name: 'description', content: 'Ammar Al-sayari, software developer in Jeddah, Saudi Arabia. Explore my projects, experience and education, or get in touch.'}},
-      ]
+      return portfolioHead()
     },
   }],
   build: {

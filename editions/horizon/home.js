@@ -13,7 +13,6 @@ function setLanguage(language) {
   root.lang = language;
   root.dir = arabic ? "rtl" : "ltr";
   portrait.alt = arabic ? "عمار الصيعري" : "Ammar Al-sayari";
-  document.title = arabic ? "عمار الصيعري | أفق الحدث" : "Ammar Al-sayari | Event Horizon";
   toggle.ariaLabel = arabic ? "التبديل إلى الإنجليزية" : "Switch to Arabic";
   document.querySelector("nav").ariaLabel = arabic ? "أقسام الموقع" : "Portfolio destinations";
   for (const element of translations) element.textContent = element.dataset[language];
