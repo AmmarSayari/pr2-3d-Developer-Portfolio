@@ -1,0 +1,228 @@
+/* Two offset facets: the thin polished edge and the recessed darker face. */
+.campus-glass {
+  --cut: clamp(22px, 4.6vw, 84px);
+  --small-cut: calc(var(--cut) * .51);
+  --facet: polygon(var(--cut) 0, calc(100% - var(--small-cut)) 0,
+    100% var(--small-cut), 100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%, var(--small-cut) 100%,
+    0 calc(100% - var(--small-cut)), 0 var(--cut));
+  --polish: linear-gradient(115deg,
+    #526682 0%, #ffd29a 5%, #fff 6%, #ad6f32 6.5%, #31313c77 10%,
+    #99e8ff 18%, #344a5d88 23%, #06081755 33%, #ffb457 40%, #fff 41%,
+    #a4652f66 43%, #303c5577 53%, #b4faff 65%, #22334566 69%,
+    #86533788 81%, #ffcf92 89%, white 90%, #5c402e 92%, #43eaff 100%);
+  padding: clamp(6px, .8vw, 14px);
+  color: #f9f4e3;
+  --lip: clamp(6px, .8vw, 14px);
+  background: rgba(6, 10, 17, .23);
+  clip-path: var(--facet);
+  -webkit-backdrop-filter: blur(15px) brightness(.46);
+  backdrop-filter: blur(15px) brightness(.46);
+  position: relative;
+  isolation: isolate;
+}
+
+.campus-glass::before, .campus-glass::after {
+  content: "";
+  position: absolute;
+  clip-path: var(--facet);
+  inset: 0;
+  z-index: -1;
+  /* Clip an even-odd cutout so only the rim receives polished highlights. */
+  --b: var(--lip);
+  --s: var(--small-cut);
+  --f: var(--cut);
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+    var(--f) var(--b), calc(100% - var(--s)) var(--b),
+    calc(100% - var(--b)) var(--s), calc(100% - var(--b)) calc(100% - var(--f)),
+    calc(100% - var(--f)) calc(100% - var(--b)), var(--s) calc(100% - var(--b)),
+    var(--b) calc(100% - var(--s)), var(--b) var(--f), var(--f) var(--b));
+  background: var(--polish);
+}
+
+.campus-glass::after {
+  inset: 1px;
+  background:
+    linear-gradient(45deg,transparent 4%,#ffffffe8 4.3%,transparent 5% 91%,#dcffff 93%,transparent 94%),
+    linear-gradient(133deg,transparent 5%,#ffc378 5.8%,white 6%,transparent 7% 89%,#ffdaaf99 91%,white 92%,transparent 94%),
+    radial-gradient(ellipse 12% 4% at 70% 100%,white,#00eaff88,transparent),
+    linear-gradient(171deg,#fff5,#2d486968 10%,#03081555 27%,#060f1955 81%,#d6954e34 90%,#dbfdff66);
+}
+
+.campus-glass__face {
+  clip-path: var(--facet);
+  background: linear-gradient(123deg, #383e454d, #03060a9f, #1719193e);
+  box-shadow: inset 0 0 0 1px #ebffff88, inset 0 0 14px #94b7ce25;
+  text-shadow: 0 2px 8px #07090d88;
+}
+
+.portal-experience {
+  padding: 0 4.5% calc(110px + env(safe-area-inset-bottom));
+}
+
+.portal-experience__intro {
+  display: grid;
+  place-items: center;
+  min-height: 80svh;
+  padding-block: max(84px, 12svh) 8svh;
+}
+
+.portal-experience__intro > .campus-glass { width: min(100%, max(70vw, 710px), 1380px); }
+.portal-experience__copy {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(22px, 3vw, 60px) clamp(24px, 3vw, 64px);
+}
+.portal-experience__copy h2, .portal-education h2 {
+  font-size: clamp(2.4rem, 4.1vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.portal-experience__copy h3 {
+  font-size: clamp(1.35rem, 2vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.4;
+  color: #4de7ff;
+  margin-block: .38em .2em;
+}
+.portal-experience__copy > div p { font-size: clamp(.8rem, 1.05vw, 1.2rem); }
+.portal-experience__copy > p {
+  font-size: clamp(1rem, 1.28vw, 1.55rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.portal-experience .experience-dossier-v3__layout {
+  margin-top: 0;
+  background: rgba(4, 7, 12, .72);
+  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(22px);
+}
+.portal-experience .experience-dossier-v3__index button,
+.portal-experience .experience-dossier-v3__mobile-select,
+.portal-experience .experience-dossier-v3__actions > * {
+  scroll-margin-block: 90px;
+}
+
+.portal-education {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: max(4svh, 25px) 4.5% max(5svh, 36px);
+  color: #fff6de;
+}
+.portal-education__column { width: min(100%, clamp(450px, min(42vw, 74svh), 830px)); }
+.portal-education h2 {
+  font-size: clamp(3.15rem, min(6.4vw, 11svh), 8rem);
+  margin-block-end: .28em;
+  padding-inline-start: .25em;
+  text-shadow: 0 3px 20px #160f0ce6, 0 0 60px #000b;
+}
+.portal-education__card {
+  padding: 5% 8% 3%;
+  container-type: inline-size;
+}
+.portal-education__photo {
+  --cut: clamp(20px, 7cqi, 55px);
+  margin: 0 auto 4%;
+  width: 91%;
+  transform: perspective(1000px) rotateY(4deg) rotateZ(1.5deg);
+  --lip: clamp(7px, 2.3cqi, 16px);
+  padding: var(--lip);
+  background: var(--polish), #c5cfff99;
+}
+.portal-education__photo::before {
+  background: linear-gradient(52deg, #000c, #e2f7ff99 8%, transparent 12%, #080c1199 34%, #fff9 60%, #26485a55 84%, #fffbf4);
+}
+.portal-education__photo img {
+  width: 100%;
+  aspect-ratio: 2.05;
+  object-fit: cover;
+}
+.portal-education__card h3 {
+  font-size: clamp(1.55rem, 9.2cqi, 4rem);
+  line-height: 1.05;
+  letter-spacing: -.022em;
+  font-weight: 750;
+  margin-block-end: .18em;
+  text-wrap: balance;
+}
+.portal-education__card > p { font-size: clamp(1rem, 5.96cqi, 2.4rem); line-height: 1.4; }
+.portal-education__card > .portal-education__gpa { font-size: clamp(.94rem, 5.4cqi, 2.3rem); }
+.portal-education__training {
+  font-size: clamp(.86rem, 4.3cqi, 1.75rem);
+  margin-top: .8em;
+  padding-top: .6em;
+  border-top: 1px solid;
+  border-image: linear-gradient(90deg, #c08330a1, #fff9, #ffcd8299, #fff, #f7ba6e66) 1;
+}
+.portal-education__card h4 { font-size: 1.19em; font-weight: 650; }
+.portal-education__more { font-size: clamp(.85rem, 3.1cqi, 1.1rem); line-height: 1.65; }
+.portal-education__more summary {
+  color: #a4f7ff;
+  cursor: pointer;
+  padding-block: .7em;
+  width: fit-content;
+}
+.portal-education__more h4 { margin-block: .6em .2em; }
+.portal-education__more ul { list-style: disc; padding-inline-start: 1.4em; margin-top: .6em; }
+.portal-education__more a { display: inline-block; margin-block: .6em 1.5em; color: #a4f7ff; text-decoration: underline; }
+
+:root[dir="rtl"] .portal-education :is(h2,h3),
+:root[dir="rtl"] .portal-experience__copy h2 {
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+:root[dir="rtl"] .portal-experience__copy h2 { font-size: clamp(3rem, 5.8vw, 7rem); }
+:root[dir="rtl"] .portal-experience__copy > p { font-size: clamp(1.1rem, 1.52vw, 1.8rem); }
+
+@media (max-width: 850px) {
+  .portal-experience__copy { grid-template-columns: 1fr; gap: 1.15rem; }
+  .portal-experience__intro > .campus-glass { max-width: 580px; }
+  .portal-experience__copy h2 { font-size: clamp(1.95rem, 8vw, 3rem); }
+  .portal-education {
+    padding-block: calc(70px + env(safe-area-inset-top)) calc(108px + env(safe-area-inset-bottom));
+    justify-content: center;
+  }
+}
+@media (max-width: 420px) {
+  .portal-experience__copy { padding: 1.6rem 1rem; }
+  .portal-experience__copy > p { font-size: .93rem; }
+  .portal-education h2 { font-size: 12vw; }
+}
+/* Two rest positions in the same cabin. Long articles still scroll normally. */
+.pg-scroll:has(.portal-experience) {scroll-snap-type: y proximity;}
+.portal-experience__intro {scroll-snap-align: start;}
+.portal-experience__stop {
+  height: 1px;
+  scroll-snap-stop: always;
+  scroll-snap-align: start;
+  scroll-margin-block-start: clamp(66px, 9svh, 100px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .portal-experience__intro > .campus-glass {
+      animation: cabin-depart linear both;
+      animation-timeline: scroll(nearest);
+      animation-range: 0 62svh;
+    }
+    .portal-experience .experience-dossier-v3__layout {
+      animation: cabin-arrive linear both;
+      animation-timeline: scroll(nearest);
+      animation-range: 0 65svh;
+    }
+  }
+}
+@keyframes cabin-depart {
+  to {opacity:0; transform: perspective(1250px) translateZ(-220px) translateY(14svh);}
+}
+@keyframes cabin-arrive {
+  from {transform:perspective(1300px) translateZ(-84px); transform-origin:top;}
+  to {transform:none; transform-origin:top;}
+}
+:root[dir="rtl"] .pg-stage:has(.portal-education) .pg-view {transform:scaleX(-1);}
+
+

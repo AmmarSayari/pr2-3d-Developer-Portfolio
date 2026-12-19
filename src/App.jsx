@@ -15,7 +15,8 @@ import EducationV2 from "./components/EducationV2";
 
 // English-only journey preserved intact for rollback:
 // import PortfolioJourneyV2 from "./components/journey/PortfolioJourneyV2";
-import PortfolioJourneyLocalizedV1 from "./components/journey/PortfolioJourneyLocalizedV1";
+// import PortfolioJourneyLocalizedV1 from "./components/journey/PortfolioJourneyLocalizedV1";
+import Journey from "./components/portals/Journey";
 import { PortfolioLocaleProviderV1 } from "./i18n/PortfolioLocaleProviderV1";
 
 const App = () => {
@@ -23,7 +24,8 @@ const App = () => {
     <BrowserRouter>
       {/* Previous entry point preserved: <PortfolioJourneyV2 /> */}
       <PortfolioLocaleProviderV1>
-        <PortfolioJourneyLocalizedV1 />
+        {/* Previous production: <PortfolioJourneyLocalizedV1 /> */}
+        <Journey />
       </PortfolioLocaleProviderV1>
 
       {/*
