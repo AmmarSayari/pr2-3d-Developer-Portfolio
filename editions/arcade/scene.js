@@ -21,7 +21,7 @@ function localize(lang){
   for(const [node,en] of copy)node.textContent=arabic?node.dataset.ar:en
 }
 const pose=avatar(hero)
-document.querySelectorAll('a').forEach((link,index)=>{
+nav.querySelectorAll('a').forEach((link,index)=>{
   object(link,index)
   const look=()=>hero.style.setProperty('--face',(index<2)===(root.dir==='ltr')?-1:1)
   link.addEventListener('pointerenter',look)

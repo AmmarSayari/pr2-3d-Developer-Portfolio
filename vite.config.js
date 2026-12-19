@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { editions } from './src/editions.js'
 import { portfolioHead } from './src/portfolioSeo.js'
+import { addLoadingScreen } from './editions/loading/screen.js'
 import routing from './vercel.json'
 
 // Use the production host rules in both dev and preview, including the default.
@@ -23,9 +24,9 @@ export default defineConfig({
     name: 'portfolio-editions',
     configureServer: routeEdition,
     configurePreviewServer: routeEdition,
-    transformIndexHtml(_, ctx) {
+    transformIndexHtml(html, ctx) {
       if (!ctx.path.endsWith('/index.html')) return
-      return portfolioHead()
+      return { html: addLoadingScreen(html, ctx.path), tags: portfolioHead() }
     },
   }],
   build: {

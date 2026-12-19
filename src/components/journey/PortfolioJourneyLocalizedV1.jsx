@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { revealPage } from "../../../editions/loading/ready";
 import { useReducedMotion } from "framer-motion";
 import { usePortfolioLocaleV1 } from "../../i18n/PortfolioLocaleProviderV1";
 
@@ -82,6 +83,7 @@ const getDestinationFromHash = () => {
 };
 
 const PortfolioJourneyLocalizedV1 = () => {
+  useEffect(() => { revealPage(); }, []);
   const { locale, t } = usePortfolioLocaleV1();
   const destinations = useMemo(() => DESTINATIONS.map((item) => ({ ...item, label: t(`nav.${item.id === "hero" ? "home" : item.id}`) })), [t]);
   const prefersReducedMotion = useReducedMotion();

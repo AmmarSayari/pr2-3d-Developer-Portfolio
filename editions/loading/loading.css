@@ -1,0 +1,59 @@
+html:has(#arrival:not([hidden])) {background:#02040a}
+#arrival[hidden],#arrival [hidden] {display:none}
+#arrival {
+  --tone:#60e7fc;
+  --mist:#073743;
+  position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;
+  overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 66% 41% at 50% 43%,var(--mist),transparent 80%),#020409;
+  color:#f7f4e9;text-align:center;direction:ltr;
+  font:500 14px/1.5 system-ui,sans-serif;
+  transition:opacity .22s ease;
+}
+#arrival[data-theme=horizon] {--tone:#ffb96f;--mist:#361706;background-color:#050302}
+#arrival[data-theme=atlas] {--tone:#ffce9b;--mist:#1c3153;background-color:#030815}
+#arrival[data-theme=arcade] {--tone:#71efff;--mist:#312867;background-color:#070e25}
+#arrival::before,#arrival::after {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(1px 1px at 21% 30%,#fff9,transparent) 0 0/99px 73px,
+    radial-gradient(1.4px 1.4px at 89% 64%,#cff9,transparent) 0 0/147px 171px,
+    radial-gradient(1px 1px at 52% 16%,#fff9,transparent) 0 0/71px 131px,
+    radial-gradient(1.6px 1.6px at 35% 68%,#ffe8bdce,transparent) 0 0/183px 237px;
+}
+#arrival::after {transform:rotate(158deg) scale(1.4);opacity:.66}
+#arrival .ls-center {width:min(100vw,480px,90vh);animation:ls-in .2s .16s both}
+#arrival svg {display:block;width:100%;height:auto;overflow:visible;fill:none;stroke:none;stroke-width:1}
+#arrival strong {display:block;font:600 clamp(16px,5.2vw,23px)/1.3 system-ui,sans-serif;letter-spacing:.19em;text-indent:.19em;text-transform:uppercase}
+#arrival[data-theme=horizon] strong {font:normal clamp(23px,7vw,32px)/1.3 Georgia,serif;letter-spacing:.05em;text-transform:none}
+#arrival[data-theme=arcade] strong {font-family:Consolas,monospace;font-weight:900;letter-spacing:.08em;color:#fff1c4;text-shadow:0 3px #bd3861,0 5px #411c5d}
+#arrival .ls-status {font:11px/1.6 Consolas,monospace;text-transform:uppercase;letter-spacing:.22em;color:var(--tone)}
+#arrival .ls-status:lang(ar) {font:15px/1.6 Tahoma,sans-serif;letter-spacing:0}
+#arrival .ls-track {display:block;position:relative;width:124px;height:2px;background:#ffffff1c;margin:22px auto 13px;overflow:hidden}
+#arrival .ls-track::after {content:"";display:block;width:50%;height:100%;background:linear-gradient(90deg,transparent,var(--tone),transparent);animation:ls-travel 1.8s -1s infinite ease-in-out}
+#arrival[data-theme=arcade] .ls-track {height:9px;width:130px;mask:repeating-linear-gradient(90deg,black 0 9px,transparent 9px 12px)}
+#arrival[data-theme=arcade] .ls-track::after {background:var(--tone);animation-timing-function:steps(15)}
+#arrival :is(.ls-spin,.ls-counter) {animation:ls-spin 8s linear infinite}
+/* Undo the orbit rotation before compensating for its flattened Y axis. */
+#arrival .ls-counter {animation-direction:reverse}
+#arrival .ls-pulse {animation:ls-pulse 2.5s ease-in-out infinite alternate}
+#arrival .ls-flow {animation:ls-flow 3s linear infinite}
+#arrival .ls-lift {animation:ls-lift 1.4s steps(4) alternate infinite}
+#arrival .ls-thrust {transform-origin:0 11px;animation:ls-thrust .28s steps(3) alternate infinite}
+#arrival.ls-out {opacity:0;pointer-events:none}
+#arrival.ls-mini {background:#010714b3;pointer-events:none}
+#arrival.ls-mini::before,#arrival.ls-mini::after,#arrival.ls-mini strong {display:none}
+#arrival.ls-mini .ls-center {width:156px;background:#030712ef;border:1px solid #ffffff25;border-radius:14px;padding:8px 0 18px;animation-delay:0s}
+#arrival.ls-mini .ls-track {width:84px;margin:0 auto 9px}
+#arrival a {color:var(--tone);text-decoration:underline}
+@keyframes ls-travel {from{transform:translateX(-110%)}to{transform:translateX(210%)}}
+@keyframes ls-in {from{opacity:0}to{opacity:1}}
+@keyframes ls-spin {to{transform:rotate(360deg)}}
+@keyframes ls-flow {to{stroke-dashoffset:-214}}
+@keyframes ls-pulse {from{opacity:.48}to{opacity:1}}
+@keyframes ls-lift {to{transform:translateY(-9px)}}
+@keyframes ls-thrust {to{transform:scaleY(.6)}}
+@media(prefers-reduced-motion:reduce) {
+  #arrival,#arrival * ,#arrival .ls-track::after {animation:none!important;transition:none!important}
+  #arrival .ls-track::after {margin:auto}
+}

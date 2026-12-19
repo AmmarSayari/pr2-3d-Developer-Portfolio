@@ -1,4 +1,5 @@
 // Home owns the scene and history. The same-origin frame owns content and scrolling.
+import { revealPage, waitingForSection } from './loading/ready.js'
 const themes = import.meta.glob('./*/journey.js')
 const slot = document.documentElement.dataset.edition
 if(slot){
@@ -78,7 +79,12 @@ function setup(slot){
       origin=home.querySelector('a[href="#'+to+'"]')
     }else offsets.set(from,frame.contentWindow.scrollY)
     try{
-      await prepare()
+      const stopWaiting=waitingForSection()
+      try {
+        await prepare()
+      } finally {
+        stopWaiting()
+      }
       const duration=instant||reduced.matches?0:artModule.duration
       const options={duration,from,to,reduced:reduced.matches}
       home.inert=true
@@ -147,5 +153,5 @@ function setup(slot){
   document.addEventListener('visibilitychange',warm)
   if('requestIdleCallback' in window)requestIdleCallback(warm,{timeout:1400})
   else setTimeout(warm,800)
-  travel(getRoute(),true)
+  travel(getRoute(),true).finally(revealPage)
 }
