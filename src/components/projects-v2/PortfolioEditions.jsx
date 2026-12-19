@@ -1,5 +1,4 @@
 import { editionUrl } from "../../editions";
-import portrait from "../../assets/memeem-865.png";
 import "./PortfolioEditions.css";
 
 const descriptions = {
@@ -13,7 +12,19 @@ const descriptions = {
 function Artwork({ id }) {
   return (
     <div aria-hidden="true" className={`edition-art edition-art--${id}`}>
-      {id === "base" && <img src={portrait} alt="" loading="lazy" />}
+      {id === "base" && (
+        <svg viewBox="0 0 180 108" fill="#e4fcff">
+          <path d="M14 69 51 41 89 54 124 22 163 37M89 54 116 89 146 76"
+            fill="none" stroke="#64dbf8" strokeWidth="1.3" />
+          <circle cx="14" cy="69" r="3" />
+          <circle cx="51" cy="41" r="4" />
+          <circle cx="124" cy="22" r="3" />
+          <circle cx="163" cy="37" r="2.5" />
+          <circle cx="116" cy="89" r="3.5" />
+          <circle cx="146" cy="76" r="2.5" />
+          <path d="M89 25C92 49 94 51 112 54C94 57 92 59 89 83C86 59 84 57 66 54C84 51 86 49 89 25Z" />
+        </svg>
+      )}
       {id === "arcade" && (
         <svg viewBox="0 0 24 24" shapeRendering="crispEdges">
           <path fill="#080e23" d="M7 1h10v1h3v3h2v9h-2v3h2v5h-3v-2h-2v3h-4v-3h-2v3H7v-3H5v2H2v-5h2v-3H2V5h2V2h3z"/>

@@ -11,9 +11,8 @@
     radial-gradient(1px 1px at 27% 64%,#fff9,transparent) 0 0/23px 51px,
     radial-gradient(ellipse at 50% 60%,var(--haze,#073443),transparent 67%),#02040a}
 .edition-art::before,.edition-art::after {content:"";position:absolute;border-radius:50%}
-.edition-art--base::before,.edition-art--base::after {inset:13% 26%;border:1px solid #1ebbd7;transform:rotate(-33deg);box-shadow:0 0 15px #1ebbd744}
-.edition-art--base::after {transform:rotate(55deg);border-style:dashed}
-.edition-art img,.edition-art svg {position:absolute;inset:19% 0 0;height:70%;margin:auto;border-radius:40%}
+.edition-art svg {position:absolute;inset:12% 0 0;height:63%;margin:auto}
+.edition-art--base svg {height:74%;filter:drop-shadow(0 0 5px #19cdec)}
 .edition-art--atlas {--haze:#392124}
 .edition-art--atlas::before {inset:19% 31%;background:radial-gradient(ellipse at 65% 75%,#120b12 5%,transparent 60%),repeating-linear-gradient(#965137,#f2c790 12%,#d09564 15%,#813d26 18%);transform:rotate(16deg);box-shadow:0 0 19px #ffc68033}
 .edition-art--atlas::after {inset:38% 10%;transform:rotate(-17deg);border:6px double #ffdda6;box-shadow:0 0 5px #f9d596,inset 0 0 3px #ffe4b4;clip-path:polygon(0 0,27% 0,27% 50%,73% 50%,73% 0,100% 0,100% 100%,0 100%)}
@@ -22,6 +21,5 @@
 .edition-art--horizon::after {inset:53% -10% 44%;transform:rotate(-10deg);background:#fff4c8;box-shadow:0 0 6px #ffd68b,0 0 14px 4px #ff8319}
 .edition-art--arcade {--haze:#335eb6}
 .edition-art--arcade::before {inset:78% 0 0;border-radius:0;border-top:4px solid #a0effe;background:repeating-linear-gradient(90deg,#1f4973 0 10%,#081628 10% 11%)}
-.edition-art svg {inset:12% 0 0;height:63%}
 @media(max-width:1120px){.edition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.edition-grid{grid-template-columns:1fr}}
