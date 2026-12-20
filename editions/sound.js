@@ -9,13 +9,15 @@ let chapter = base ? document : null;
 let pendingHover, travelingUntil = 0;
 let makeScore;
 const destination = () => root.dataset.chapter || "hero";
-let enabled = false, audible = false, lastCue = -Infinity;
+let enabled = true, audible = false, lastCue = -Infinity;
+let waiting = false;
 
 function describe() {
   const ar = root.lang === "ar";
   button.setAttribute("aria-label", ar ? "صوت الموقع" : "Site sound");
   button.setAttribute("aria-pressed", String(enabled));
-  button.toggleAttribute("data-paused", enabled && !audible);
+  button.toggleAttribute("data-paused", enabled && !audible && !waiting);
+  button.toggleAttribute("data-waiting", waiting);
   button.title = enabled
     ? (ar ? "كتم صوت الموقع" : "Mute site sound")
     : (ar ? "تشغيل صوت الموقع" : "Enable site sound");
@@ -28,28 +30,66 @@ const removal = new MutationObserver(records => {
   ))) sync();
 });
 function sync() {
+  if (!makeScore) return;
   const playing = chapter && [...chapter.querySelectorAll("video,audio")]
     .some(media => !media.paused && !media.ended && !media.error);
   if (playing) removal.observe(chapter.body, { childList: true, subtree: true });
   else removal.disconnect();
-  const next = enabled && !document.hidden && !playing;
+  const wanted = enabled && !document.hidden && !playing;
+  if (wanted && !context) {
+    try {
+      context = new AudioEngine();
+      context.onstatechange = sync;
+    } catch {
+      disable();
+      return;
+    }
+  }
+  // Autoplay may be suspended until a user gesture. Do not queue sounds
+  // on a frozen clock, or they would all play together on the first tap.
+  const wasWaiting = waiting;
+  waiting = wanted && context.state !== "running";
+  if (waiting && !wasWaiting) resume();
+  const next = wanted && !waiting;
+  if (next && !score) {
+    try {
+      score = makeScore(context);
+      score.destination?.(destination());
+    } catch {
+      disable();
+      return;
+    }
+  }
   if (next !== audible) {
     clearTimeout(pendingHover);
     audible = next;
     clearTimeout(suspendTimer);
     score.fade(audible);
-    if (audible) context.resume().catch(disable);
     // Let scheduled flight and hover tails expire silently before freezing
     // the audio clock. Otherwise they replay when a video finishes.
-    else suspendTimer = setTimeout(() => context.suspend().catch(disable), 2000);
+    if (!wanted) suspendTimer = setTimeout(() => context.suspend().catch(disable), 2000);
   }
   describe();
 }
 
 function disable() {
-  enabled = audible = false;
+  enabled = audible = waiting = false;
+  makeScore = null;
+  clearTimeout(suspendTimer);
   button.hidden = true;
   context?.close().catch(() => {});
+}
+
+function resume() {
+  context.resume().catch(error => {
+    // A denied autoplay attempt is recoverable on a tap or key press.
+    if (error.name !== "NotAllowedError") disable();
+  });
+}
+
+function unlock(event) {
+  if (!waiting || event.composedPath().includes(button)) return;
+  resume();
 }
 
 function cue(event) {
@@ -77,6 +117,9 @@ function arcadeAction(action) {
 }
 
 function listen(doc) {
+  for (const event of ["pointerdown", "pointerup", "touchend", "keydown", "click"]) {
+    doc.addEventListener(event, unlock, { capture: true, passive: true });
+  }
   doc.addEventListener("pointerover", cue);
   doc.addEventListener("focusin", cue);
   if (arcade) {
@@ -100,17 +143,11 @@ function listen(doc) {
   }
 }
 
-function startScore() {
-  context = new AudioEngine();
-  score = makeScore(context);
-  score.destination?.(destination());
-}
-
 export function initSound(factory) {
-  if (!AudioEngine || !button) return;
+  if (!AudioEngine || !button || !factory) return;
   makeScore = factory;
-  button.hidden = !factory;
-  describe();
+  button.hidden = false;
+  sync();
   new MutationObserver(describe).observe(root, { attributes: true, attributeFilter: ["lang"] });
   new MutationObserver(() => score?.destination?.(destination())).observe(root, {
     attributes: true, attributeFilter: ["data-chapter"],
@@ -119,10 +156,9 @@ export function initSound(factory) {
   listen(document);
   button.addEventListener("click", () => {
     try {
-      if (!context) startScore();
       enabled = !enabled;
       sync();
-      if (arcade && score.activate) arcadeAction("start");
+      if (arcade && score?.activate) arcadeAction("start");
       else if (audible) score.chime(tones.hero, "hero");
     } catch { disable(); }
   });
