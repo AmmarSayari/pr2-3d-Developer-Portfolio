@@ -7,7 +7,9 @@ const {rewrites, headers} = JSON.parse(readFileSync('vercel.json','utf8'))
 const match = host => rule => !rule.has || rule.has[0].value === host
 
 test('the main address and preview fallback load Arcade without a noindex header', () => {
-  assert.equal(rewrites.find(match(portfolioDomain)).destination, '/editions/arcade/index.html')
+  const primary = rewrites.find(match(portfolioDomain))
+  assert.equal(primary.has[0].value, portfolioDomain)
+  assert.equal(primary.destination, '/editions/arcade/index.html')
   assert.equal(rewrites.find(match('preview.vercel.app')).destination, '/editions/arcade/index.html')
   assert.equal(headers.some(match(portfolioDomain)),false)
   assert.ok(rewrites.every(r => r.source === '/'))

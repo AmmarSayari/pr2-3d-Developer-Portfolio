@@ -5,6 +5,16 @@
       "has": [
         {
           "type": "host",
+          "value": "amar9dev.com"
+        }
+      ],
+      "destination": "/editions/arcade/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
           "value": "base.amar9dev.com"
         }
       ],

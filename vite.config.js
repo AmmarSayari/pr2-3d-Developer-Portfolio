@@ -12,7 +12,8 @@ function routeEdition(server) {
     if (req.url.split('?')[0] === '/') {
       const rule = routing.rewrites.find(r => !r.has || r.has[0].value === host)
       req.url = rule.destination + req.url.slice(1)
-      if (rule.has) res.setHeader('X-Robots-Tag', 'noindex')
+      const policy = routing.headers.find(r => r.has[0].value === host)
+      for (const {key, value} of policy?.headers ?? []) res.setHeader(key, value)
     }
     next()
   })
