@@ -344,7 +344,7 @@
 .portfolio-journey-v2[data-destination] .journey-docking-navbar-v2 > nav.journey-topbar-v2:first-child .portfolio-language-switch-v1 {
   position:absolute;
   top:0;
-  right:0;
+  right:var(--sound-space,0px);
   width:auto;
   min-height:0;
   padding:4px;

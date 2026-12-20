@@ -1,5 +1,6 @@
 import { canvasDisk, field, starField, homeView } from "./light.js";
 import { createDisk, optics } from "./orbit.js";
+import { soundTravel } from "../sound.js";
 
 export const duration = 1500;
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -133,6 +134,7 @@ export function scene({from,to,layer,duration:ms=0,reduced=false}) {
   clearTimeout(swap);
   clearTimeout(cleanup);
   const delay=reduced||motion.matches ? 0 : ms;
+  soundTravel(to, delay);
   function change() {
     stop();
     if (to!=="hero") mount(layer,to,reduced);

@@ -1,5 +1,10 @@
 import { field, canvasDisk, starField, homeView } from "./light.js";
 import { createDisk, optics } from "./orbit.js";
+import { initSound } from "../sound.js";
+import { createScore } from "./score.js";
+import { createAmbience } from "./moonlit-keys.js";
+
+initSound(ctx => createScore(ctx, createAmbience));
 
 const key = "amar9dev.portfolio.language.v1";
 const root = document.documentElement;

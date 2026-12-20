@@ -171,7 +171,7 @@
 .portfolio-journey-v2[data-destination] .journey-topbar-v2__desktop-content > button:not(.portfolio-language-switch-v1):hover { background:#1ebbd73b }
 .portfolio-journey-v2[data-destination] .journey-topbar-v2 .portfolio-language-switch-v1 {
   position:absolute;
-  right:0;
+  right:var(--sound-space,0px);
   top:0;
   direction:ltr;
   height:42px;
@@ -187,7 +187,7 @@
 }
 .portfolio-journey-v2[data-locale="ar"] .journey-topbar-v2 .portfolio-language-switch-v1 {
   right:auto;
-  left:0;
+  left:var(--sound-space,0px);
 }
 .portfolio-journey-v2[data-destination] .portfolio-language-switch-v1::before {
   content:"";

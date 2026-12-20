@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { revealPage } from "../../../editions/loading/ready";
+import { initSound, soundTravel } from "../../../editions/sound.js";
+import { createScore } from "../../../editions/base/blue-hour.js";
 import { useReducedMotion } from "framer-motion";
 import { usePortfolioLocaleV1 } from "../../i18n/PortfolioLocaleProviderV1";
 
@@ -38,6 +40,8 @@ import "./PortfolioJourneyOriginalStarsV2.css";
 import "./PortfolioJourneyBlackNavbarV2.css";
 import "../../i18n/PortfolioLocaleV1.css";
 import "../../i18n/ArabicTypographyIBMV1.css";
+
+initSound(createScore);
 
 const DESTINATIONS = [
   {
@@ -90,6 +94,9 @@ const PortfolioJourneyLocalizedV1 = () => {
   const initialDestination = useMemo(getDestinationFromHash, []);
   const [activeDestinationId, setActiveDestinationId] =
     useState(initialDestination);
+  useEffect(() => {
+    document.documentElement.dataset.chapter = activeDestinationId;
+  }, [activeDestinationId]);
   const [targetDestinationId, setTargetDestinationId] = useState(null);
   const [isTraveling, setIsTraveling] = useState(false);
   const [travelDirection, setTravelDirection] = useState(1);
@@ -131,6 +138,7 @@ const PortfolioJourneyLocalizedV1 = () => {
 
       const compactScreen = window.matchMedia("(max-width: 639px)").matches;
       const duration = prefersReducedMotion ? 0 : compactScreen ? 620 : 920;
+      soundTravel(destinationId, duration);
 
       window.clearTimeout(travelTimerRef.current);
       travelTimerRef.current = window.setTimeout(() => {

@@ -235,6 +235,7 @@ const JourneyNavbarClassicLocalizedV1 = ({
                   className={`journey-station-v2__stop ${
                     isActive ? "is-active" : ""
                   } ${isTarget ? "is-target" : ""}`}
+                  data-sound-destination={destination.id}
                   onClick={() => handleDestination(destination.id)}
                   disabled={isTraveling || isActive}
                   aria-current={isActive ? "page" : undefined}
@@ -327,6 +328,7 @@ const JourneyNavbarClassicLocalizedV1 = ({
                   className={`journey-station-v2__mobile-stop ${
                     isActive ? "is-active" : ""
                   }`}
+                  data-sound-destination={destination.id}
                   onClick={() => handleDestination(destination.id)}
                   disabled={isTraveling || isActive}
                   aria-current={isActive ? "page" : undefined}

@@ -163,7 +163,7 @@ nav a:is(:hover,:focus-visible) svg {
 nav a:is(:hover,:focus-visible) .trace { stroke: #ffcd97; stroke-dasharray: 5 3 }
 :dir(rtl) nav svg { scale: -1 1 }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px }
-amar-dock::part(rail), .controls button {
+amar-dock::part(rail), .controls button, #horizon-sound {
   border-radius: 7px 19px 7px 19px;
   background: linear-gradient(115deg,#201611ce,#000c 52%,#021215cf);
   border: 1px solid #f4f1de38;
@@ -172,7 +172,34 @@ amar-dock::part(rail), .controls button {
 amar-dock::part(link):focus-visible, amar-dock::part(trigger):focus-visible {
   outline: 2px solid var(--cyan);
 }
-.controls button:hover { border-color: var(--cyan) }
+.controls button:hover, #horizon-sound:hover { border-color: var(--cyan) }
+#horizon-sound {
+  position: fixed;
+  z-index: 10003;
+  top: clamp(12px,4vh,50px);
+  inset-inline-end: clamp(18px,4vw,84px);
+  padding: 0;
+  width: 42px;
+  justify-content: center;
+  touch-action: manipulation;
+}
+#horizon-sound[hidden], #horizon-sound[aria-pressed=false] .waves,
+#horizon-sound[aria-pressed=true] .quiet { display: none }
+#horizon-sound[aria-pressed=true] { color: #ffbf82; border-color: #ffbf8280 }
+#horizon-sound[data-paused] { color: #b1aca3 }
+.controls { padding-inline-end: 50px }
+@media (max-width: 640px) {
+  #horizon-sound { top: max(8px,env(safe-area-inset-top)); inset-inline-end: 18px; width: 40px }
+}
+@media (max-height: 600px) {
+  #horizon-sound { top: max(5px,env(safe-area-inset-top)) }
+}
+@media (max-width: 389px) {
+  html:lang(en) .controls button [lang=en], html:lang(ar) .controls button [lang=ar],
+  .controls button i { display: none }
+  .controls button { padding-inline: 8px; min-width: 40px; justify-content: center }
+  .controls { padding-inline-end: 54px }
+}
 html:lang(ar) a { font-size: clamp(19px, 1.7vw, 32px); letter-spacing: normal }
 @media (max-aspect-ratio: 6/5) {
   nav a:nth-child(1) { --x: 55%; --y: 29% }

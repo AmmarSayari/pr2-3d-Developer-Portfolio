@@ -1,5 +1,9 @@
 import { avatar, object } from './sprites.js'
 import { sky } from './orbit.js'
+import { initSound } from '../sound.js'
+import { createScore } from './coin-quest.js'
+
+initSound(createScore)
 
 const find = selector => document.querySelector(selector)
 const root=document.documentElement
@@ -28,7 +32,7 @@ nav.querySelectorAll('a').forEach((link,index)=>{
   link.addEventListener('focus',look)
 })
 let language='en'
-try{language=localStorage.getItem(key)}catch{}
+try{language=localStorage.getItem(key)}catch{ /* Storage blocked; stay in English. */ }
 localize(language)
 // The production language control runs in a separate same-origin document.
 window.addEventListener('storage',event=>{
@@ -36,7 +40,7 @@ window.addEventListener('storage',event=>{
 })
 toggle.addEventListener('click',()=>{
   localize(root.lang==='en'?'ar':'en')
-  try{localStorage.setItem(key,root.lang)}catch{}
+  try{localStorage.setItem(key,root.lang)}catch{ /* Keep the in-page language switch usable. */ }
 })
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')

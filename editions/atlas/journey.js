@@ -1,5 +1,6 @@
 import { colors, maps, randomSequence, rings, clocks, lightAngles, periods, ocean } from './worlds.js'
 
+import { soundTravel } from '../sound.js'
 export const duration=1930
 const tau=2*Math.PI
 const worlds={
@@ -247,6 +248,7 @@ export function scene({from,to,layer,duration:ms=0,reduced=false}){
   clearTimeout(pending)
   clearTimeout(uncover)
   const delay=reduced||motion.matches?0:ms
+  soundTravel(to, delay)
   if(to==='hero'){
     const finish=()=>{dispose();dispose=()=>{};layer.replaceChildren()}
     if(delay){

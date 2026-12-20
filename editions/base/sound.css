@@ -1,0 +1,22 @@
+#base-sound:not([hidden]) {
+  position: fixed;
+  z-index: 10003;
+  inset-inline-end: max(16px, 4vw);
+  top: max(14px, env(safe-area-inset-top));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+  background: #080b12ef;
+  color: #edece4;
+  cursor: pointer;
+}
+#base-sound:is(:hover, :focus-visible, [aria-pressed=true]) {
+  border-color: #00dfef77;
+  color: #5cecff;
+}
+#base-sound[aria-pressed=true]:not([data-paused]) .quiet,
+#base-sound[aria-pressed=false] .waves,
+#base-sound[data-paused] .waves { display: none; }

@@ -1,4 +1,8 @@
 import { cloud, randomSequence, drawWorld } from './worlds.js'
+import { initSound } from '../sound.js'
+import { createScore } from './planetarium.js'
+
+initSound(createScore)
 
 const root=document.documentElement
 const key='amar9dev.portfolio.language.v1'

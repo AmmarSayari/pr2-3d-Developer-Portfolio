@@ -6,8 +6,9 @@ import {editions, editionUrl, portfolioDomain} from '../src/editions.js'
 const {rewrites, headers} = JSON.parse(readFileSync('vercel.json','utf8'))
 const match = host => rule => !rule.has || rule.has[0].value === host
 
-test('the main address and preview fallback load Horizon without a noindex header', () => {
-  assert.equal(rewrites.find(match(portfolioDomain)).destination, '/editions/horizon/index.html')
+test('the main address and preview fallback load Arcade without a noindex header', () => {
+  assert.equal(rewrites.find(match(portfolioDomain)).destination, '/editions/arcade/index.html')
+  assert.equal(rewrites.find(match('preview.vercel.app')).destination, '/editions/arcade/index.html')
   assert.equal(headers.some(match(portfolioDomain)),false)
   assert.ok(rewrites.every(r => r.source === '/'))
   assert.equal(rewrites.at(-1).has,undefined)

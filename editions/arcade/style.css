@@ -5,6 +5,24 @@ canvas{image-rendering:pixelated}
 #world{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 header{position:absolute;inset:clamp(14px,3vh,36px) 4.5% auto;display:flex;align-items:center;justify-content:space-between;z-index:3}
 header{direction:ltr}
+#arcade-sound[hidden],#arcade-sound[aria-pressed=false] .waves,#arcade-sound[aria-pressed=true]:not([data-paused]) .quiet,#arcade-sound[data-paused] .waves{display:none}
+#arcade-sound{
+  position:fixed;z-index:10003;right:4.5%;top:max(env(safe-area-inset-top),clamp(14px,3vh,36px));
+  width:42px;height:42px;align-items:center;justify-content:center;
+  background:#091a2e;border:2px solid #40859b;border-radius:4px;
+  box-shadow:inset 0 2px #74def94a,inset 0 -4px #040a15,0 2px #0008
+}
+#arcade-sound:is(:hover,:focus-visible,[aria-pressed=true]){color:#73efff;border-color:currentColor}
+#arcade-sound[data-paused]{color:#88a4b8}
+body:has(#arcade-sound:not([hidden])) header{padding-right:52px}
+@media(max-width:390px){
+  html[lang=en] body:has(#arcade-sound:not([hidden])) header [lang=en],
+  html[lang=ar] body:has(#arcade-sound:not([hidden])) header [lang=ar]{display:none}
+  body:has(#arcade-sound:not([hidden])) header button{min-width:41px;justify-content:center}
+}
+@media(max-height:539px) and (min-aspect-ratio:1/1){
+  #arcade-sound{top:max(10px,env(safe-area-inset-top));right:2%}
+}
 amar-dock{direction:ltr}
 button{cursor:pointer;display:flex;padding:4px;font:600 14px Poppins,Arial,sans-serif;direction:ltr;color:var(--ivory);background:#0009;border-radius:14px;border:1px solid #f4f1de35;box-shadow:inset 0 -1px #1ebbd747}
 button span{padding:5px 10px;border-radius:9px;line-height:22px}

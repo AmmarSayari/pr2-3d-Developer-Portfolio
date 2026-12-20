@@ -16,6 +16,30 @@ html[lang=en] button [lang=en], html[lang=ar] button [lang=ar] { color:var(--ivo
 button:hover span { color:var(--cyan) !important }
 button:focus-visible,a:focus-visible span { outline:2px solid var(--cyan); outline-offset:6px; border-radius:3px }
 button svg { color:var(--cyan) }
+#atlas-sound {
+  position:fixed; z-index:10003; inset-inline-end:5vw; top:max(env(safe-area-inset-top),clamp(14px,4vh,48px));
+  width:42px; height:42px; justify-content:center; touch-action:manipulation;
+  background:#021326da; border:1px solid #b9d3f652; border-radius:50%;
+}
+#atlas-sound[hidden], #atlas-sound[aria-pressed=false] .waves,
+#atlas-sound[aria-pressed=true] .quiet { display:none }
+#atlas-sound svg { color:var(--ivory); width:20px }
+#atlas-sound[aria-pressed=true] svg { color:#80e8ff }
+#atlas-sound:is(:hover,[aria-pressed=true]) { border-color:var(--cyan); box-shadow:0 0 15px #1ebbd72b }
+#atlas-sound[data-paused] svg { opacity:.55 }
+body:has(#atlas-sound:not([hidden])) header { padding-inline-end:54px }
+@media(max-aspect-ratio:11/10) {
+  #atlas-sound { inset-inline-end:6vw; top:max(env(safe-area-inset-top),clamp(10px,1.6vh,22px)) }
+}
+@media(max-height:600px) and (aspect-ratio > 11/10) {
+  #atlas-sound { top:max(env(safe-area-inset-top),8px) }
+}
+@media(max-width:415px) {
+  body:has(#atlas-sound:not([hidden])) header button :is(i,svg),
+  html[lang=en] body:has(#atlas-sound:not([hidden])) header button [lang=en],
+  html[lang=ar] body:has(#atlas-sound:not([hidden])) header button [lang=ar] { display:none }
+  header button { min-width:40px; justify-content:center }
+}
 section {
   inset-inline-start:7vw;
   top:52%;

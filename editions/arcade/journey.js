@@ -1,5 +1,6 @@
 import {shuttle,starfield} from './orbit.js'
 
+import { soundTravel } from '../sound.js'
 export const duration=1250
 const {round,sin,cos,PI}=Math
 const palette={
@@ -685,6 +686,7 @@ function build(c,key){
 
 let teardown=()=>{},swap,stopTravel=()=>{}
 export function scene({from,to,layer,duration:ms=0,reduced}){
+  soundTravel(to, reduced ? 0 : ms)
   clearTimeout(swap)
   const mount=()=>{
     teardown()
